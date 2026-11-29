@@ -1046,3 +1046,14 @@ footer {
     color: #1A2B1D !important;
   }
 }
+
+/* Anti-spam honeypot field (off-screen from human visitors) */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}

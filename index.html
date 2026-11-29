@@ -435,6 +435,9 @@
                 <div class="form-field">
                   <input type="text" name="address" placeholder="City (e.g. Oakville, Burlington)">
                 </div>
+                <div class="hp-field" aria-hidden="true">
+                  <input type="text" name="website_url" tabindex="-1" autocomplete="off">
+                </div>
                 <button type="submit" class="btn-primary estimate-submit-btn">
                   <span>Get My Free Estimate</span>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -922,6 +925,10 @@
             <div class="form-group" style="margin-bottom: 2rem;">
               <label for="notes">Project Details / Special Requests</label>
               <textarea id="notes" name="notes" class="form-control" placeholder="Tell us about your project, current condition, or any specific requirements..."></textarea>
+            </div>
+            <div class="hp-field" aria-hidden="true">
+              <label for="hp-website">Company Website</label>
+              <input type="text" id="hp-website" name="website_url" tabindex="-1" autocomplete="off">
             </div>
 
             <button type="submit" class="btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem; justify-content: center;" id="submit-quote-btn">

@@ -1,3 +1,10 @@
 name = "greenlife-ai-chat"
 main = "worker.js"
-compatibility_date = "2024-01-01"
+compatibility_date = "2026-01-01"
+
+# Secrets set in Cloudflare Dashboard:
+#   DEEPSEEK_API_KEY
+#   RESEND_API_KEY
+# Optional vars:
+#   LEAD_TO_EMAIL = "arj416@gmail.com"
+#   CONTRACTOR_EMAIL = "shaq@greenlifeltd.com"

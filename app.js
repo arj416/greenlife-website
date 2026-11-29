@@ -4,8 +4,14 @@
  */
 
 const AI_BACKEND_URL = "https://greenlife-ai-chat.arj416.workers.dev";
+const MAX_CHAT_MESSAGES_PER_SESSION = 12;
+const CHAT_COOLDOWN_MS = 2000;
+const MAX_CHAT_INPUT_CHARS = 300;
 let chatHistory = [];
+let chatMessageCount = 0;
+let lastChatSentAt = 0;
 let isChatOpen = false;
+let formLoadedAt = Date.now();
 
 document.addEventListener('DOMContentLoaded', () => {
     // ========================
@@ -93,10 +99,27 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.innerWidth > 800 && !isChatOpen && chatBubble) toggleChat(true);
     }, 6000);
 
+    if (chatInput) {
+        chatInput.maxLength = MAX_CHAT_INPUT_CHARS;
+    }
+
     const handleChatSubmit = async () => {
         if (!chatInput) return;
-        const query = chatInput.value.trim();
+        const query = chatInput.value.trim().slice(0, MAX_CHAT_INPUT_CHARS);
         if (!query) return;
+
+        // Session cap to stop abuse / time-wasting
+        if (chatMessageCount >= MAX_CHAT_MESSAGES_PER_SESSION) {
+            chatText.innerHTML += `<div style="margin-bottom: 0.5rem; text-align: left;"><span style="background: var(--green-pale); color: var(--text-main); padding: 0.45rem 0.75rem; border-radius: 12px; display: inline-block; font-size: 0.85rem; border: 1px solid rgba(26,92,42,0.12);">You've reached the quick-chat limit for this session. Call Shaq directly at <strong>(647) 966-1894</strong> or submit our quote form for a free estimate!</span></div>`;
+            chatText.scrollTop = chatText.scrollHeight;
+            return;
+        }
+
+        // Brief cooldown to stop rapid-fire clicking
+        const now = Date.now();
+        if (now - lastChatSentAt < CHAT_COOLDOWN_MS) return;
+        lastChatSentAt = now;
+        chatMessageCount += 1;
 
         chatInput.value = '';
         chatInput.disabled = true;
@@ -115,13 +138,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 body: JSON.stringify({ question: query, history: chatHistory })
             });
 
-            const data = await response.json();
+            const data = await response.json().catch(() => ({}));
             const thinkingEl = document.getElementById('chat-thinking');
             if (thinkingEl) thinkingEl.remove();
+
+            if (response.status === 429) {
+                const limitMsg = data.answer || "Too many messages right now. Please call Shaq at (647) 966-1894 for a fast free quote!";
+                chatText.innerHTML += `<div style="margin-bottom: 0.5rem; text-align: left;"><span style="background: var(--green-pale); color: var(--text-main); padding: 0.45rem 0.75rem; border-radius: 12px; display: inline-block; font-size: 0.85rem; border: 1px solid rgba(26,92,42,0.12);">${escapeHtml(limitMsg)}</span></div>`;
+                return;
+            }
 
             if (data.answer) {
                 chatHistory.push({ role: "user", content: query });
                 chatHistory.push({ role: "assistant", content: data.answer });
+                if (chatHistory.length > 14) {
+                    chatHistory = chatHistory.slice(-14);
+                }
 
                 const replyHtml = `<div style="margin-bottom: 0.5rem; text-align: left;"><span style="background: var(--green-pale); color: var(--text-main); padding: 0.45rem 0.75rem; border-radius: 12px; display: inline-block; font-size: 0.85rem; border: 1px solid rgba(26,92,42,0.12);">${escapeHtml(data.answer)}</span></div>`;
                 chatText.innerHTML += replyHtml;
@@ -149,8 +181,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ========================
-    // 5. Quote Form Submissions
+    // 5. Quote Form Submissions (with anti-spam honeypot & timing guards)
     // ========================
+    formLoadedAt = Date.now();
     const setupFormSubmission = (formId, isDarkTheme) => {
         const formEl = document.getElementById(formId);
         if (!formEl) return;
@@ -158,12 +191,39 @@ document.addEventListener('DOMContentLoaded', () => {
         formEl.addEventListener('submit', async (e) => {
             e.preventDefault();
             const submitBtn = formEl.querySelector('button[type="submit"]');
-            const origText = submitBtn.innerHTML;
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = 'Sending Request...';
+            const origText = submitBtn ? submitBtn.innerHTML : 'Send Request';
 
             const formData = new FormData(formEl);
             const data = Object.fromEntries(formData.entries());
+            const honeypot = String(data.website_url || '').trim();
+            const elapsedMs = Date.now() - formLoadedAt;
+
+            const titleColor = isDarkTheme ? "#FFFFFF" : "var(--primary-dark)";
+            const textColor = isDarkTheme ? "rgba(255,255,255,0.8)" : "var(--text-muted)";
+
+            // Silent anti-spam drop if honeypot filled or submitted in <1.8s
+            if (honeypot !== '' || elapsedMs < 1800) {
+                formEl.innerHTML = `
+                    <div style="text-align: center; padding: 1.75rem 1rem;">
+                        <h3 style="font-size: 1.4rem; margin-bottom: 0.5rem; color: ${titleColor};">Thank You!</h3>
+                        <p style="color: ${textColor}; font-size: 0.95rem;">Your request has been received.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Require valid 10-digit phone or valid email
+            const phoneDigits = String(data.phone || '').replace(/\D/g, '');
+            const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(data.email || '').trim());
+            if (phoneDigits.length < 10 && !validEmail) {
+                alert('Please enter a valid 10-digit phone number or email address so Shaq can reach you.');
+                return;
+            }
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = 'Sending Request...';
+            }
 
             try {
                 await fetch(`${AI_BACKEND_URL}/submit-lead`, {
@@ -173,15 +233,18 @@ document.addEventListener('DOMContentLoaded', () => {
                         business: "Green Life LTD",
                         contact: "Shaq (647-966-1894)",
                         toEmail: "shaq@greenlifeltd.com",
+                        website_url: honeypot,
+                        elapsedMs,
                         lead: data
                     })
                 });
             } catch (err) {
                 console.error("Lead notification failed:", err);
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = origText;
+                }
             }
-
-            const titleColor = isDarkTheme ? "#FFFFFF" : "var(--primary-dark)";
-            const textColor = isDarkTheme ? "rgba(255,255,255,0.8)" : "var(--text-muted)";
 
             formEl.innerHTML = `
                 <div style="text-align: center; padding: 1.75rem 1rem;">
