@@ -210,6 +210,29 @@ document.addEventListener('DOMContentLoaded', () => {
             header.style.boxShadow = window.scrollY > 20 ? '0 6px 22px rgba(15, 34, 24, 0.12)' : '0 2px 14px rgba(15, 34, 24, 0.06)';
         }, { passive: true });
     }
+
+    // ========================
+    // 7. Portfolio Category Filter
+    // ========================
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    if (filterBtns.length && portfolioItems.length) {
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const cat = (btn.dataset.filter || btn.textContent.trim()).toLowerCase();
+                portfolioItems.forEach(item => {
+                    const itemCats = (item.dataset.category || item.textContent).toLowerCase();
+                    if (cat === 'all' || cat === 'all projects' || itemCats.includes(cat)) {
+                        item.style.display = '';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    }
 });
 
 function escapeHtml(str) {

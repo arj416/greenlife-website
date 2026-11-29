@@ -1,27 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://greenlifeltd.com/</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://greenlifeltd.com/images/hero-landscaping.webp</image:loc>
+      <image:title>Luxury Landscaping &amp; Lawn Care in Oakville, Burlington &amp; Mississauga</image:title>
+      <image:caption>Professional residential and commercial landscaping by Green Life LTD in Oakville, Ontario.</image:caption>
+      <image:geo_location>Oakville, Ontario, Canada</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://greenlifeltd.com/images/hardscaping-driveway.webp</image:loc>
+      <image:title>Interlocking Paver Driveway &amp; Hardscaping in Mississauga</image:title>
+      <image:caption>Custom herringbone interlocking driveway installation by Green Life LTD.</image:caption>
+      <image:geo_location>Mississauga, Ontario, Canada</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://greenlifeltd.com/images/concrete-work.webp</image:loc>
+      <image:title>Stamped &amp; Exposed Aggregate Concrete Driveway in Burlington</image:title>
+      <image:caption>Rebar-reinforced decorative concrete driveway built for Ontario winters.</image:caption>
+      <image:geo_location>Burlington, Ontario, Canada</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://greenlifeltd.com/images/tree-planting.webp</image:loc>
+      <image:title>Mature Shade &amp; Ornamental Tree Planting in the GTA</image:title>
+      <image:caption>Mature maple and oak tree installation and pruning by Green Life LTD.</image:caption>
+      <image:geo_location>Oakville, Ontario, Canada</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://greenlifeltd.com/images/snow-removal.webp</image:loc>
+      <image:title>24/7 Seasonal Snow Removal Contracts in Oakville, Burlington &amp; Mississauga</image:title>
+      <image:caption>Residential and commercial winter snow plowing and salting by Green Life LTD.</image:caption>
+      <image:geo_location>Oakville, Ontario, Canada</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://greenlifeltd.com/images/lawn-after.webp</image:loc>
+      <image:title>Front Yard Landscaping Transformation — After Green Life LTD</image:title>
+      <image:caption>Complete sod, garden bed, and stone walkway transformation in Oakville, ON.</image:caption>
+      <image:geo_location>Oakville, Ontario, Canada</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://greenlifeltd.com/services</loc>
-    <lastmod>2026-10-23</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://greenlifeltd.com/images/hero-landscaping.webp</image:loc>
+      <image:title>Landscaping &amp; Lawn Care Services — Oakville, Burlington, Mississauga</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://greenlifeltd.com/images/hardscaping-driveway.webp</image:loc>
+      <image:title>Hardscaping &amp; Interlocking Paver Installation Services</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://greenlifeltd.com/images/concrete-work.webp</image:loc>
+      <image:title>Concrete Driveways &amp; Decorative Flatwork Services</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://greenlifeltd.com/images/tree-planting.webp</image:loc>
+      <image:title>Tree Planting, Pruning &amp; Stump Removal Services</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://greenlifeltd.com/images/snow-removal.webp</image:loc>
+      <image:title>24/7 Winter Snow &amp; Ice Removal Contracts</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://greenlifeltd.com/portfolio</loc>
-    <lastmod>2026-10-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://greenlifeltd.com/images/lawn-after.webp</image:loc>
+      <image:title>Complete Front Yard Transformation — Oakville</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://greenlifeltd.com/images/hardscaping-driveway.webp</image:loc>
+      <image:title>Luxury Interlock Driveway — Mississauga</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://greenlifeltd.com/images/concrete-work.webp</image:loc>
+      <image:title>Stamped Concrete Driveway — Burlington</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://greenlifeltd.com/images/year-round-contracts.webp</image:loc>
+      <image:title>Year-Round Property Care Contract Client — Oakville</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://greenlifeltd.com/contact</loc>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-09</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
 </urlset>

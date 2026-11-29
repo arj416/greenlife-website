@@ -852,6 +852,127 @@ footer {
 }
 .animate-up { animation: fadeInUp 0.55s ease forwards; }
 
+/* ====================== TESTIMONIALS & FAQ SECTIONS ====================== */
+.testimonials-section {
+  padding: 6rem 0;
+  background: var(--bg-light);
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  margin-top: 3rem;
+}
+@media (max-width: 900px) { .testimonials-grid { grid-template-columns: 1fr; } }
+
+.testimonial-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.testimonial-stars {
+  color: var(--accent-gold);
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+}
+.testimonial-quote {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  line-height: 1.65;
+  font-style: italic;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-light);
+  padding-top: 1rem;
+  font-size: 0.88rem;
+}
+.testimonial-author strong {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+.testimonial-author span {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.faq-section {
+  padding: 6rem 0;
+  background: #FFFFFF;
+}
+.faq-list {
+  max-width: 860px;
+  margin: 3rem auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.faq-item {
+  background: var(--bg-light);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.faq-item[open] {
+  background: #FFFFFF;
+  border-color: var(--primary-forest);
+  box-shadow: var(--shadow-md);
+}
+.faq-item summary {
+  padding: 1.25rem 1.5rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--primary-dark);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: '+';
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--green-pale);
+  color: var(--primary-forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
+}
+.faq-item[open] summary::after {
+  content: '−';
+  background: var(--primary-forest);
+  color: #FFFFFF;
+}
+.faq-answer {
+  padding: 0 1.5rem 1.35rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
 /* ====================== STRICT LIGHT THEME OVERRIDE (FOR BRAVE / DARK OS) ====================== */
 @media (prefers-color-scheme: dark) {
   :root {
@@ -894,21 +1015,25 @@ footer {
   .mobile-toggle {
     color: #0F2218 !important;
   }
-  .services-section, .contracts-section, .portfolio-section {
+  .services-section, .contracts-section, .portfolio-section, .testimonials-section {
     background-color: #F7FBF8 !important;
   }
-  .service-card, .contract-card, .quote-card, .quote-form-card, .portfolio-item, .instagram-embed-wrapper, .comparison-section, .insta-grid-section {
+  .service-card, .contract-card, .quote-card, .quote-form-card, .portfolio-item, .instagram-embed-wrapper, .comparison-section, .insta-grid-section, .testimonial-card, .faq-section, .faq-item[open] {
     background-color: #FFFFFF !important;
+    color: #1A2B1D !important;
+  }
+  .faq-item {
+    background-color: #F7FBF8 !important;
     color: #1A2B1D !important;
   }
   .hero-estimate-card {
     background: rgba(255, 255, 255, 0.98) !important;
     color: #1A2B1D !important;
   }
-  .section-title, .service-body h3, .contract-card h3, .quote-card h2, .quote-form-card h2, .portfolio-body h3 {
+  .section-title, .service-body h3, .contract-card h3, .quote-card h2, .quote-form-card h2, .portfolio-body h3, .faq-item summary, .testimonial-author strong {
     color: #0F2218 !important;
   }
-  .section-desc, .service-body p, .portfolio-body p {
+  .section-desc, .service-body p, .portfolio-body p, .faq-answer, .testimonial-quote {
     color: #4D6651 !important;
   }
   .form-control, .estimate-form input, .estimate-form select, .estimate-form textarea {
