@@ -16,7 +16,6 @@ const ALLOWED_ORIGINS = new Set([
 
 const ALLOWED_ORIGIN_PATTERNS = [
   /^https:\/\/[a-z0-9-]+\.greenlife-website\.pages\.dev$/i,
-  /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i,
 ];
 
 const MAX_QUESTION_LEN = 300;
