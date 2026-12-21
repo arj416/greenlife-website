@@ -1,5 +1,5 @@
 /**
- * Green Life LTD — Main Application Logic & AI Chat
+ * Green Life LTD — Main Application Logic, AI Chat & Bundle Estimator Prefill
  * Shaq: (647) 966-1894 | shaq@greenlifeltd.com
  */
 
@@ -43,7 +43,6 @@ document.addEventListener('DOMContentLoaded', () => {
             sliderHandle.style.left = `${val}%`;
         };
         compSlider.addEventListener('input', (e) => updateSlider(e.target.value));
-        // Touch support
         const wrapper = compSlider.closest('.comparison-wrapper');
         if (wrapper) {
             wrapper.addEventListener('touchmove', (e) => {
@@ -108,14 +107,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const query = chatInput.value.trim().slice(0, MAX_CHAT_INPUT_CHARS);
         if (!query) return;
 
-        // Session cap to stop abuse / time-wasting
         if (chatMessageCount >= MAX_CHAT_MESSAGES_PER_SESSION) {
             chatText.innerHTML += `<div style="margin-bottom: 0.5rem; text-align: left;"><span style="background: var(--green-pale); color: var(--text-main); padding: 0.45rem 0.75rem; border-radius: 12px; display: inline-block; font-size: 0.85rem; border: 1px solid rgba(26,92,42,0.12);">You've reached the quick-chat limit for this session. Call Shaq directly at <strong>(647) 966-1894</strong> or submit our quote form for a free estimate!</span></div>`;
             chatText.scrollTop = chatText.scrollHeight;
             return;
         }
 
-        // Brief cooldown to stop rapid-fire clicking
         const now = Date.now();
         if (now - lastChatSentAt < CHAT_COOLDOWN_MS) return;
         lastChatSentAt = now;
@@ -201,7 +198,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const titleColor = isDarkTheme ? "#FFFFFF" : "var(--primary-dark)";
             const textColor = isDarkTheme ? "rgba(255,255,255,0.8)" : "var(--text-muted)";
 
-            // Silent anti-spam drop if honeypot filled or submitted in <1.8s
             if (honeypot !== '' || elapsedMs < 1800) {
                 formEl.innerHTML = `
                     <div style="text-align: center; padding: 1.75rem 1rem;">
@@ -212,7 +208,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Require valid 10-digit phone or valid email
             const phoneDigits = String(data.phone || '').replace(/\D/g, '');
             const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(data.email || '').trim());
             if (phoneDigits.length < 10 && !validEmail) {
@@ -295,6 +290,75 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             });
         });
+    }
+
+    // ========================
+    // 8. Pre-fill Quote Form from URL Params or Bundle Builder
+    // ========================
+    const urlParams = new URLSearchParams(window.location.search);
+    const serviceParam = urlParams.get('service');
+    const sqftParam = urlParams.get('sqft');
+    const cityParam = urlParams.get('city');
+    const notesParam = urlParams.get('notes');
+    const fromEstimator = urlParams.get('from') === 'estimator';
+
+    let storedSpec = null;
+    try {
+        const raw = sessionStorage.getItem('greenlife_bundle_estimate');
+        if (raw) storedSpec = JSON.parse(raw);
+    } catch (_e) {
+        storedSpec = null;
+    }
+
+    const serviceSelect = document.getElementById('service');
+    const sqftInput = document.getElementById('sqft');
+    const cityInput = document.getElementById('city');
+    const notesInput = document.getElementById('notes');
+    const quoteForm = document.getElementById('quoteForm');
+
+    const applyServiceValue = (termValue) => {
+        if (!serviceSelect || !termValue) return;
+        const term = termValue.toLowerCase();
+        for (let i = 0; i < serviceSelect.options.length; i++) {
+            const optVal = serviceSelect.options[i].value.toLowerCase();
+            if (optVal.includes(term)) {
+                serviceSelect.selectedIndex = i;
+                break;
+            }
+        }
+    };
+
+    if (serviceParam) {
+        applyServiceValue(serviceParam);
+    } else if (fromEstimator && storedSpec && storedSpec.service) {
+        applyServiceValue(storedSpec.service);
+    }
+
+    if (sqftInput && (sqftParam || (fromEstimator && storedSpec && storedSpec.sqft))) {
+        sqftInput.value = sqftParam || storedSpec.sqft;
+    }
+
+    if (cityInput && cityParam) {
+        cityInput.value = cityParam;
+    }
+
+    const resolvedNotes = notesParam || (fromEstimator && storedSpec && storedSpec.notes ? storedSpec.notes : '');
+    if (notesInput && resolvedNotes) {
+        notesInput.value = resolvedNotes;
+    }
+
+    if (quoteForm && (fromEstimator || notesParam)) {
+        const existingBanner = document.getElementById('bundle-prefill-banner');
+        if (!existingBanner) {
+            const banner = document.createElement('div');
+            banner.id = 'bundle-prefill-banner';
+            banner.className = 'bundle-prefill-banner';
+            banner.innerHTML = `
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Bundle Estimate Loaded:</strong> Your seasonal lawn &amp; snow package details are pre-filled below. Add your name and phone so Shaq can confirm your exact property rate within 2 hours.</span>
+            `;
+            quoteForm.prepend(banner);
+        }
     }
 });
 
