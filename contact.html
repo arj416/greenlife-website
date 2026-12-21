@@ -96,7 +96,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261129">
+  <link rel="stylesheet" href="/style.css?v=20261221">
+  <link rel="stylesheet" href="/bundle-builder.css?v=20261221">
   <style>
     .contact-hero {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-forest) 100%);
@@ -144,12 +145,13 @@
   <header>
     <div class="container nav-wrapper">
       <a href="/" class="logo-link" aria-label="Green Life LTD Home">
-        <img src="logo.png" alt="Green Life LTD" class="logo-img" width="174" height="70">
+        <img src="/logo.png" alt="Green Life LTD" class="logo-img" width="174" height="70">
         <div class="logo-text">GREEN LIFE <span>LTD — Contracting</span></div>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="/">Home</a>
         <a href="/services">Services</a>
+        <a href="/estimator">Bundle Estimator</a>
         <a href="/portfolio">Portfolio</a>
         <a href="/contact" class="active">Get a Quote</a>
       </nav>
@@ -168,6 +170,7 @@
   <div class="mobile-nav" id="mobile-nav">
     <a href="/">Home</a>
     <a href="/services">Services</a>
+    <a href="/estimator">Bundle Estimator</a>
     <a href="/portfolio">Portfolio</a>
     <a href="/contact">Get a Quote</a>
     <a href="tel:6479661894" style="color: var(--accent-lime); font-weight: 700;">📞 Call Shaq: (647) 966-1894</a>
@@ -252,7 +255,7 @@
             <div style="margin-top: 1.75rem; padding: 1.25rem; background: rgba(92,184,92,0.15); border-radius: var(--radius-md); border: 1px solid rgba(92,184,92,0.25);">
               <div style="color: var(--accent-lime); font-weight: 700; margin-bottom: 0.4rem;">📍 Primary Service Areas:</div>
               <div style="color: rgba(255,255,255,0.85); font-size: 0.9rem; line-height: 1.6;">
-                <strong>Oakville · Burlington · Mississauga</strong><br>
+                <strong>Oakville · Burlington · Mississauga · Etobicoke</strong><br>
                 + All of Greater Toronto Area
               </div>
             </div>
@@ -261,7 +264,7 @@
           <!-- Right: Quote Form -->
           <div class="quote-form-card">
             <h2>Request a Free Quote</h2>
-            <p class="lead">Fill out this form and Shaq will get back to you within 2 hours with a free on-site estimate.</p>
+            <p class="lead">Fill out this form and Shaq will get back to you within 2 hours with a free on-site estimate. Want an instant monthly bundle ballpark first? Try our <a href="/estimator" style="color: var(--primary-forest); font-weight: 700;">Lawn + Snow Bundle Estimator</a>.</p>
 
             <form id="quoteForm">
               <div class="form-grid two-col" style="margin-bottom: 1.5rem;">
@@ -282,7 +285,7 @@
                 </div>
                 <div class="form-group">
                   <label for="city">City / Area *</label>
-                  <input type="text" id="city" name="city" class="form-control" placeholder="e.g. Oakville, Burlington" required>
+                  <input type="text" id="city" name="city" class="form-control" placeholder="e.g. Oakville, Burlington, Mississauga" required>
                 </div>
               </div>
 
@@ -331,12 +334,15 @@
   <footer>
     <div class="container">
       <div style="text-align: center; padding: 2rem 0;">
-        <div style="display: inline-block; background: #FFFFFF; padding: 6px 16px; border-radius: 12px; margin: 0 auto 1.25rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15);"><img src="logo.png" alt="Green Life LTD" width="120" height="48" loading="lazy" decoding="async" style="height: 48px; width: auto; display: block;"></div>
-        <p style="color: rgba(255,255,255,0.5); font-size: 0.85rem;">&copy; 2026 Green Life LTD. Oakville, Burlington &amp; Mississauga, Ontario.</p>
-        <div style="margin-top: 0.75rem; display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+        <div style="display: inline-block; background: #FFFFFF; padding: 6px 16px; border-radius: 12px; margin: 0 auto 1.25rem; box-shadow: 0 4px 12px rgba(0,0,0,0.15);"><img src="/logo.png" alt="Green Life LTD" width="120" height="48" loading="lazy" decoding="async" style="height: 48px; width: auto; display: block;"></div>
+        <p style="color: rgba(255,255,255,0.5); font-size: 0.85rem;">&copy; 2026 Green Life LTD. Oakville, Burlington, Mississauga &amp; Etobicoke, Ontario.</p>
+        <div style="margin-top: 0.75rem; display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap;">
           <a href="/" style="color: var(--accent-lime); font-size: 0.85rem;">Home</a>
-          <a href="/services" style="color: var(--accent-lime); font-size: 0.85rem;">Services</a>
-          <a href="/portfolio" style="color: var(--accent-lime); font-size: 0.85rem;">Portfolio</a>
+          <a href="/estimator" style="color: var(--accent-lime); font-size: 0.85rem;">Bundle Estimator</a>
+          <a href="/lawn-care-oakville" style="color: var(--accent-lime); font-size: 0.85rem;">Oakville Lawn</a>
+          <a href="/lawn-care-mississauga" style="color: var(--accent-lime); font-size: 0.85rem;">Mississauga Lawn</a>
+          <a href="/snow-removal-mississauga" style="color: var(--accent-lime); font-size: 0.85rem;">Mississauga Snow</a>
+          <a href="/property-maintenance-gta" style="color: var(--accent-lime); font-size: 0.85rem;">GTA Maintenance</a>
           <a href="tel:6479661894" style="color: var(--accent-lime); font-size: 0.85rem;">(647) 966-1894</a>
         </div>
       </div>
@@ -383,7 +389,6 @@
     </div>
   </div>
 
-  <!-- Speculation Rules for Instant Page Navigation -->
   <script type="speculationrules">
   {
     "prerender": [
@@ -406,6 +411,6 @@
   }
   </script>
 
-  <script defer src="app.js?v=20261129"></script>
+  <script defer src="/app.js?v=20261221"></script>
 </body>
 </html>

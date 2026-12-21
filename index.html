@@ -314,7 +314,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=20261129">
+  <link rel="stylesheet" href="/style.css?v=20261221">
+  <link rel="stylesheet" href="/bundle-builder.css?v=20261221">
 </head>
 <body>
 
@@ -322,13 +323,14 @@
   <header>
     <div class="container nav-wrapper">
       <a href="/" class="logo-link" aria-label="Green Life LTD Home">
-        <img src="logo.png" alt="Green Life LTD Logo" class="logo-img" width="174" height="70">
+        <img src="/logo.png" alt="Green Life LTD Logo" class="logo-img" width="174" height="70">
         <div class="logo-text">GREEN LIFE <span>LTD — Contracting</span></div>
       </a>
 
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="/" class="active">Home</a>
         <a href="/services">Services</a>
+        <a href="/estimator">Bundle Estimator</a>
         <a href="/portfolio">Portfolio</a>
         <a href="/contact">Get a Quote</a>
       </nav>
@@ -350,6 +352,7 @@
   <div class="mobile-nav" id="mobile-nav">
     <a href="/">Home</a>
     <a href="/services">Services</a>
+    <a href="/estimator">Bundle Estimator</a>
     <a href="/portfolio">Portfolio</a>
     <a href="/contact">Get a Quote</a>
     <a href="tel:6479661894" style="color: var(--accent-lime); font-weight: 700;">📞 Call Shaq: (647) 966-1894</a>
@@ -756,6 +759,18 @@
       </div>
     </section>
 
+    <!-- ===== INTERACTIVE LAWN + SNOW BUNDLE BUILDER ===== -->
+    <section class="bundle-section" id="estimator">
+      <div class="container">
+        <div class="text-center">
+          <div class="section-tag">Instant GTA Bundle Estimator</div>
+          <h2 class="section-title">Build Your Seasonal Lawn + Snow Bundle</h2>
+          <p class="section-desc">Choose your property size, toggle summer lawn care and 24/7 snow removal, unlock up to 15% annual savings, and pre-fill your quote for Shaq in one click.</p>
+        </div>
+        <div data-greenlife-bundle data-preset="year_round"></div>
+      </div>
+    </section>
+
     <!-- ===== CLIENT REVIEWS / TESTIMONIALS ===== -->
     <section class="testimonials-section" id="reviews">
       <div class="container">
@@ -806,14 +821,14 @@
         <h2 class="section-title" style="font-size: 2.2rem; margin-bottom: 0.75rem;">Serving Greater Toronto &amp; Surrounding Areas</h2>
         <p class="section-desc">Our crews are based in Oakville with fast response times across the entire GTA region.</p>
         <div class="area-tags">
-          <span class="area-pill featured">📍 Oakville</span>
+          <a href="/lawn-care-oakville" class="area-pill featured">📍 Oakville</a>
           <span class="area-pill featured">📍 Burlington</span>
-          <span class="area-pill featured">📍 Mississauga</span>
-          <span class="area-pill">📍 Toronto</span>
+          <a href="/lawn-care-mississauga" class="area-pill featured">📍 Mississauga</a>
+          <a href="/property-maintenance-gta" class="area-pill">📍 Toronto / GTA</a>
           <span class="area-pill">📍 Brampton</span>
           <span class="area-pill">📍 Milton</span>
           <span class="area-pill">📍 Hamilton</span>
-          <span class="area-pill">📍 Etobicoke</span>
+          <a href="/lawn-care-etobicoke" class="area-pill">📍 Etobicoke</a>
           <span class="area-pill">📍 North York</span>
           <span class="area-pill">📍 Vaughan</span>
           <span class="area-pill">📍 Markham</span>
@@ -956,22 +971,22 @@
         <div class="footer-col">
           <h4>Our Services</h4>
           <ul class="footer-links">
+            <li><a href="/estimator">Lawn + Snow Bundle Estimator</a></li>
             <li><a href="/services#landscaping">Landscaping &amp; Lawn Care</a></li>
             <li><a href="/services#hardscaping">Hardscaping &amp; Interlock</a></li>
             <li><a href="/services#concrete">Concrete Driveways</a></li>
-            <li><a href="/services#trees">Tree Planting &amp; Care</a></li>
             <li><a href="/services#snow">Snow Removal</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Contracts</h4>
+          <h4>GTA Local Guides</h4>
           <ul class="footer-links">
-            <li><a href="/contact">Year-Round Contract</a></li>
-            <li><a href="/contact">Snow Removal Contract</a></li>
-            <li><a href="/contact">Commercial Properties</a></li>
-            <li><a href="/portfolio">Our Portfolio</a></li>
-            <li><a href="/contact">Get Free Quote</a></li>
+            <li><a href="/lawn-care-oakville">Lawn Care Oakville</a></li>
+            <li><a href="/lawn-care-mississauga">Lawn Care Mississauga</a></li>
+            <li><a href="/lawn-care-etobicoke">Lawn Care Etobicoke</a></li>
+            <li><a href="/snow-removal-mississauga">Snow Removal Mississauga</a></li>
+            <li><a href="/property-maintenance-gta">Property Maintenance GTA</a></li>
           </ul>
         </div>
 
@@ -1101,6 +1116,7 @@
   </script>
 
   <!-- Scripts -->
-  <script defer src="app.js?v=20261129"></script>
+  <script defer src="/app.js?v=20261221"></script>
+  <script defer src="/bundle-builder.js?v=20261221"></script>
 </body>
 </html>
