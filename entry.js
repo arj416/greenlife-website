@@ -4,6 +4,7 @@ export default {
     // Block sensitive directories and files from public web access
     if (
       url.pathname.startsWith('/.') ||
+      url.pathname.startsWith('/_cloud_handoff') ||
       url.pathname.startsWith('/scripts') ||
       url.pathname.startsWith('/cloudflare-worker') ||
       url.pathname === '/HANDOVER' ||

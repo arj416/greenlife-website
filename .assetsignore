@@ -13,3 +13,5 @@ wrangler.jsonc
 .assetsignore
 HANDOVER.md
 entry.js
+_cloud_handoff
+_cloud_handoff/**
